@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>Rocket Agency</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#000;
+--primary:#ffffff;
+--muted:#4da6ff;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:var(--bg);
+color:white;
+overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+display:flex;
+justify-content:center;
+padding:25px;
+}
+
+nav a{
+margin:0 18px;
+text-decoration:none;
+color:white;
+cursor:pointer;
+position:relative;
+}
+
+nav a::after{
+content:'';
+position:absolute;
+left:0;
+bottom:-6px;
+width:0;
+height:2px;
+background:white;
+transition:.3s;
+}
+
+nav a:hover::after{
+width:100%;
+}
+
+
+/* PAGES */
+
+.page{
+display:none;
+min-height:80vh;
+padding:40px;
+text-align:center;
+}
+
+.page.active{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+animation:fade .5s;
+}
+
+
+/* LOGO */
+
+.hero-logo{
+width:280px;
+margin-bottom:25px;
+}
+
+
+/* TEXT */
+
+h1{
+font-size:65px;
+margin-bottom:20px;
+}
+
+p{
+max-width:600px;
+color:var(--muted);
+margin-bottom:30px;
+}
+
+
+/* BUTTON */
+
+.btn{
+
+padding:14px 30px;
+border:1px solid white;
+background:none;
+color:white;
+cursor:pointer;
+transition:.3s;
+
+}
+
+.btn:hover{
+background:white;
+color:black;
+}
+
+
+/* PORTFOLIO */
+
+.portfolio-grid{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+width:100%;
+margin-top:40px;
+
+}
+
+/* IMPORTANT FIX */
+
+.portfolio-grid img{
+
+width:100%;
+height:auto; /* keeps real proportions */
+border-radius:10px;
+
+}
+
+
+/* FOOTER */
+
+footer{
+
+padding:30px;
+text-align:center;
+color:gray;
+border-top:1px solid #111;
+
+}
+
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+h1{font-size:40px}
+.hero-logo{width:180px}
+
+}
+
+/* ANIMATION */
+
+@keyframes fade{
+
+from{opacity:0}
+to{opacity:1}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<header>
+
+<nav>
+
+<a onclick="goPage('home')">HOME</a>
+<a onclick="goPage('about')">ABOUT</a>
+<a onclick="goPage('services')">SERVICES</a>
+<a onclick="goPage('portfolio')">PORTFOLIO</a>
+<a onclick="goPage('contact')">CONTACT</a>
+
+</nav>
+
+</header>
+
+
+
+<!-- HOME -->
+
+<section class="page active" id="home">
+
+<img src="images/Rocket.jpg" class="hero-logo">
+
+<h1>Rocket Agency</h1>
+
+<p>
+
+We create powerful brands with strong visual identity.
+
+</p>
+
+<button class="btn">
+
+BOOK NOW
+
+</button>
+
+</section>
+
+
+
+<!-- ABOUT -->
+
+<section class="page" id="about">
+
+<h1>About Us</h1>
+
+<p>
+
+Rocket Agency helps brands grow through creative design,
+professional content and modern digital solutions.
+
+</p>
+
+</section>
+
+
+
+
+<!-- SERVICES -->
+
+<section class="page" id="services">
+
+<h1>Our Services</h1>
+
+<p>
+
+Graphic Design<br>
+Video Editing<br>
+Web Development<br>
+Content Creation<br>
+Packaging
+
+</p>
+
+</section>
+
+
+
+
+<!-- PORTFOLIO -->
+
+<section class="page" id="portfolio">
+
+<h1>Our Portfolio</h1>
+
+<p>Some of our latest creative work</p>
+
+
+<div class="portfolio-grid">
+
+<img src="images/Web developing (8).jpg">
+<img src="images/Web developing (7).jpg">
+<img src="images/Web developing (6).jpg">
+<img src="images/Web developing (5).jpg">
+<img src="images/Web developing (4).jpg">
+<img src="images/Web developing (3).jpg">
+<img src="images/SAUVAGE (8).jpg">
+<img src="images/ERTSRES.jpg">
+<img src="images/electrical services (1).jpg">
+<img src="images/electrical services (17).jpg">
+<img src="images/Web developing (2).jpg">
+<img src="images/ChatGPT Image Feb 17, 2026, 10_38_08 PM.png">
+<img src="images/تشيلساوي.png">
+<img src="images/PIXELATE (11).jpg">
+<img src="images/Gradien Soccer Match Day Instagram Story - Made with PosterMyWall.jpg">
+<img src="images/Rocket.jpg">
+<img src="images/SAUVAGE (14).jpg">
+
+</div>
+
+</section>
+
+
+
+
+<!-- CONTACT -->
+
+<section class="page" id="contact">
+
+<h1>Contact Us</h1>
+
+<p>
+
+WhatsApp: 01211807019<br>
+Email: ziadtamer272010<br>
+Facebook: Rocket Agency<br>
+Instagram: RocketAgency
+
+</p>
+
+</section>
+
+
+
+<footer>
+
+© 2026 Rocket Agency
+
+</footer>
+
+
+
+<script>
+
+function goPage(id){
+
+document.querySelectorAll('.page').forEach(p=>{
+
+p.classList.remove('active')
+
+})
+
+document.getElementById(id).classList.add('active')
+
+}
+
+</script>
+
+
+
+</body>
+
+</html>
